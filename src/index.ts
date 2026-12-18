@@ -29,7 +29,7 @@ app.command("/donate-coffee-to-pepe", async ({ command, ack, respond }) => {
 app.message(/tired/i, async ({ message, say, client }) => {
 	await client.reactions.add({
 		channel: message.channel,
-		name: ":tired:",
+		name: "tired",
 		timestamp: message.ts,
 	});
 });
