@@ -12,12 +12,18 @@ const app = new App({
 	receiver,
 	deferInitialization: true,
 });
+
 app.event("member_joined_channel", async ({ event, say }) => {
 	if (event.channel === process.env.CHANNEL_ID) {
-		await say(
-			`:sleeping: hii, <@${event.user}>! welcome to the studio :sleeping:`,
-		);
+		await say(`:sleeping: hii, <@${event.user}>! welcome to the studio`);
 	}
+});
+
+app.command("/donate-coffee-to-pepe", async ({ command, ack, respond }) => {
+	await ack();
+	await respond(
+		`:coffee-wx: yum, <@${command.user}>! thank you for the coffee, i really needed it...`,
+	);
 });
 
 export default { fetch: receiver.fetch };
