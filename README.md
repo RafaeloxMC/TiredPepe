@@ -1,4 +1,26 @@
-# tiredpepe
+# Tired Pepe
+
+A small Slack channel welcomer!
+
+## Features
+
+- Send welcome messages to #xvcfs-studio
+- Command: `/donate-coffee-to-pepe` to donate coffee to Pepe
+- Reacts to messages that include "tired" with :tired:
+
+---
+
+## Demo
+
+Try the bot in the [#xvcfs-studio](https://hackclub.enterprise.slack.com/archives/C09PN6WBA2V) channel on Slack!
+
+## Development
+
+### Tech Stack
+
+- Bun
+- TypeScript
+- Slack API / Bolt
 
 To install dependencies:
 
@@ -9,7 +31,7 @@ bun install
 To run:
 
 ```bash
-bun run index.ts
+bun run dev
 ```
 
-This project was created using `bun init` in bun v1.3.5. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+This is deployed via Vercel using serverless functions.
