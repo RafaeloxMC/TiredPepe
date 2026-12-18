@@ -27,7 +27,7 @@ app.command("/donate-coffee-to-pepe", async ({ command, ack, respond }) => {
 });
 
 app.message(/tired/i, async ({ message, say, client }) => {
-	client.reactions.add({
+	await client.reactions.add({
 		channel: message.channel,
 		name: ":tired:",
 		timestamp: message.ts,
