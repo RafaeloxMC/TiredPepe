@@ -1,22 +1,23 @@
 import { App } from "@slack/bolt";
+import { VercelReceiver } from "@vercel/slack-bolt";
 import { config } from "dotenv";
 
 config();
 
+const receiver = new VercelReceiver();
+
 const app = new App({
 	token: process.env.SLACK_BOT_TOKEN!,
 	signingSecret: process.env.SLACK_SIGNING_SECRET!,
+	receiver,
+	deferInitialization: true,
 });
-(async () => {
-	app.event("member_joined_channel", async ({ event, say }) => {
-		if (event.channel === process.env.CHANNEL_ID) {
-			await say(
-				`:sleeping: hii, <@${event.user}>! welcome to the studio :sleeping:`,
-			);
-		}
-	});
+app.event("member_joined_channel", async ({ event, say }) => {
+	if (event.channel === process.env.CHANNEL_ID) {
+		await say(
+			`:sleeping: hii, <@${event.user}>! welcome to the studio :sleeping:`,
+		);
+	}
+});
 
-	await app.start(process.env.PORT || 3000);
-
-	app.logger.info("Tired Pepe is now working...");
-})();
+export default { fetch: receiver.fetch };
