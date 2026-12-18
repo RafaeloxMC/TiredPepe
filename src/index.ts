@@ -22,7 +22,7 @@ app.event("member_joined_channel", async ({ event, say }) => {
 app.command("/donate-coffee-to-pepe", async ({ command, ack, respond }) => {
 	await ack();
 	await respond(
-		`:coffee-wx: yum, <@${command.user}>! thank you for the coffee, i really needed it...`,
+		`:coffee-wx: yum, <@${command.user_id}>! thank you for the coffee, i really needed it...`,
 	);
 });
 
